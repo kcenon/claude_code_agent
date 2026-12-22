@@ -121,6 +121,6 @@ threat_model_writer:
 
 ## Related Documentation
 
-- [SDS Writer Agent](sds-writer.md)
+- [SDS Writer Agent](../.claude/agents/sds-writer.md)
 - [Issue Generator](issue-generator.md)
 - [SDP Writer Agent](sdp-writer.md)

@@ -59,10 +59,10 @@
 ## 빠른 링크
 
 - [레퍼런스 문서](../reference/README.kr.md)
-- [예제 프로젝트](../examples/README.kr.md)
+- [관찰성 예제 프로젝트](../../examples/observability/README.md)
 - [Reference Documentation](../reference/README.md)
-- [Example Projects](../examples/README.md)
+- [Config Examples](../../examples/config/agents.yaml)
 
 ---
 
-_[Claude Code Agent 문서](../README.kr.md)의 일부_
+_[Claude Code Agent 문서](../README.md)의 일부_

@@ -627,6 +627,6 @@ Choose the right sampling strategy based on your needs:
 
 For detailed API documentation, see:
 
-- [OpenTelemetryProvider API](./api/monitoring/OpenTelemetryProvider.md)
-- [Tracing Utilities API](./api/monitoring/tracing.md)
-- [Monitoring Types](./api/monitoring/types.md)
+- [OpenTelemetryProvider Source](../src/monitoring/OpenTelemetryProvider.ts)
+- [Tracing Utilities Source](../src/monitoring/tracing.ts)
+- [Monitoring Types](../src/monitoring/types.ts)

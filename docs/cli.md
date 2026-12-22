@@ -10,7 +10,7 @@ described in the [Installation Guide](installation.md); run
 2. [Initialize a Project](#initialize-a-project)
 3. [Check the Environment](#check-the-environment)
 4. [Run the Pipeline](#run-the-pipeline)
-5. [Drive the Pipeline from Claude Code](#drive-the-pipeline-from-claude-code)
+5. [Use the Agents from Claude Code](#use-the-agents-from-claude-code)
 6. [Slash Commands](#slash-commands)
 7. [Document Audit](#document-audit)
 8. [Update Installed Agents and Commands](#update-installed-agents-and-commands)

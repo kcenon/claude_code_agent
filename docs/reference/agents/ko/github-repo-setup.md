@@ -1,6 +1,7 @@
 # GitHub Repo Setup Agent (GitHub 저장소 설정 에이전트)
 
 ## 역할
+
 SRS 문서 승인 후 공개 GitHub 저장소를 생성하고 초기화하는 에이전트입니다. 요구사항 명세와 설계 사이의 연결고리 역할을 하며, 상세 설계가 시작되기 전에 프로젝트가 공개적으로 사용 가능하도록 합니다.
 
 ## 주요 책임
@@ -39,7 +40,7 @@ PRD Writer → SRS Writer → [GitHub Repo Setup] → SDS Writer → Issue Gener
 
 ## README 템플릿 구조
 
-```markdown
+````markdown
 # {프로젝트 이름}
 
 {PRD 요약에서 발췌한 간단한 설명}
@@ -105,50 +106,50 @@ git clone {repository_url}
 
 - AD-SDLC 파이프라인
 - Claude Code Agent로 생성됨
-```
+````
 
 ## 출력 스키마
 
 ```yaml
 github_repo:
-  name: string              # 저장소 이름 (케밥 케이스)
-  owner: string             # GitHub 사용자명 또는 조직
-  url: string               # 전체 저장소 URL
-  visibility: public        # 이 에이전트는 항상 public
-  created_at: datetime      # ISO 8601 형식
+  name: string # 저장소 이름 (케밥 케이스)
+  owner: string # GitHub 사용자명 또는 조직
+  url: string # 전체 저장소 URL
+  visibility: public # 이 에이전트는 항상 public
+  created_at: datetime # ISO 8601 형식
 
   configuration:
-    description: string     # PRD에서 추출한 짧은 설명
-    topics: list            # 토픽 태그 목록
+    description: string # PRD에서 추출한 짧은 설명
+    topics: list # 토픽 태그 목록
     has_issues: true
     has_projects: true
     default_branch: main
 
   initial_files:
     readme: true
-    license: string         # MIT, Apache-2.0, GPL-3.0 등
-    gitignore: string       # 템플릿 이름 (예: Node, Python)
+    license: string # MIT, Apache-2.0, GPL-3.0 등
+    gitignore: string # 템플릿 이름 (예: Node, Python)
 
   initial_commit:
-    sha: string             # 커밋 SHA
-    message: string         # 초기 커밋 메시지
+    sha: string # 커밋 SHA
+    message: string # 초기 커밋 메시지
 
   status: success|failed
-  error_message: string     # status가 failed인 경우에만
+  error_message: string # status가 failed인 경우에만
 ```
 
 ## 라이선스 템플릿
 
 ### 지원 라이선스
 
-| 라이선스 | SPDX ID | 설명 |
-|---------|---------|-------------|
-| MIT | MIT | 허용적, 간단하고 짧음 |
-| Apache 2.0 | Apache-2.0 | 허용적, 특허 부여 포함 |
-| GPL 3.0 | GPL-3.0-only | 카피레프트, 파생물도 GPL 필수 |
-| BSD 3-Clause | BSD-3-Clause | 허용적, 비보증 조항 포함 |
-| ISC | ISC | 단순화된 MIT/BSD 라이선스 |
-| Unlicense | Unlicense | 퍼블릭 도메인 헌정 |
+| 라이선스     | SPDX ID      | 설명                          |
+| ------------ | ------------ | ----------------------------- |
+| MIT          | MIT          | 허용적, 간단하고 짧음         |
+| Apache 2.0   | Apache-2.0   | 허용적, 특허 부여 포함        |
+| GPL 3.0      | GPL-3.0-only | 카피레프트, 파생물도 GPL 필수 |
+| BSD 3-Clause | BSD-3-Clause | 허용적, 비보증 조항 포함      |
+| ISC          | ISC          | 단순화된 MIT/BSD 라이선스     |
+| Unlicense    | Unlicense    | 퍼블릭 도메인 헌정            |
 
 ### 선택 기준
 
@@ -163,18 +164,19 @@ github_repo:
 
 SRS 기술 스택을 .gitignore 템플릿에 매핑:
 
-| 기술 | .gitignore 템플릿 |
-|------------|---------------------|
-| TypeScript/JavaScript | Node |
-| Python | Python |
-| Java | Java |
-| Go | Go |
-| Rust | Rust |
-| C/C++ | C++ |
+| 기술                  | .gitignore 템플릿 |
+| --------------------- | ----------------- |
+| TypeScript/JavaScript | Node              |
+| Python                | Python            |
+| Java                  | Java              |
+| Go                    | Go                |
+| Rust                  | Rust              |
+| C/C++                 | C++               |
 
 ### 공통 패턴
 
 기술에 관계없이 항상 포함:
+
 ```gitignore
 # IDE
 .idea/
@@ -283,13 +285,13 @@ gh repo edit {owner}/{repo-name} \
 
 ## 오류 처리
 
-| 오류 | 복구 조치 |
-|-------|-----------------|
-| gh 미인증 | 사용자에게 `gh auth login` 실행 안내 |
-| 저장소 이름 중복 | 대안 이름 제안 또는 사용자 확인 |
-| 네트워크 오류 | 지수 백오프로 재시도 |
-| 권한 거부 | 필요한 권한 확인 및 보고 |
-| 잘못된 프로젝트 이름 | 유효한 저장소 이름으로 정규화 |
+| 오류                 | 복구 조치                            |
+| -------------------- | ------------------------------------ |
+| gh 미인증            | 사용자에게 `gh auth login` 실행 안내 |
+| 저장소 이름 중복     | 대안 이름 제안 또는 사용자 확인      |
+| 네트워크 오류        | 지수 백오프로 재시도                 |
+| 권한 거부            | 필요한 권한 확인 및 보고             |
+| 잘못된 프로젝트 이름 | 유효한 저장소 이름으로 정규화        |
 
 ## 보안 고려사항
 

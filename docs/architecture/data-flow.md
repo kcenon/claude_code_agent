@@ -372,11 +372,11 @@ User Requirement
 
 ### Traceability Matrix Example
 
-| PRD | SRS | SDS | Issue | PR | Status |
-|-----|-----|-----|-------|-----|--------|
-| FR-001 | SF-001, UC-001 | CMP-001, API-001 | #42 | #101 | Merged |
-| FR-002 | SF-002 | CMP-002 | #43 | #102 | In Review |
-| FR-003 | SF-003, SF-004 | CMP-003, CMP-004 | #44, #45 | - | In Progress |
+| PRD    | SRS            | SDS              | Issue    | PR   | Status      |
+| ------ | -------------- | ---------------- | -------- | ---- | ----------- |
+| FR-001 | SF-001, UC-001 | CMP-001, API-001 | #42      | #101 | Merged      |
+| FR-002 | SF-002         | CMP-002          | #43      | #102 | In Review   |
+| FR-003 | SF-003, SF-004 | CMP-003, CMP-004 | #44, #45 | -    | In Progress |
 
 ---
 
@@ -384,36 +384,36 @@ User Requirement
 
 ### Quality Gates
 
-| Stage | Validation |
-|-------|------------|
-| Collection | Required fields present, format valid |
-| PRD | All requirements have IDs, priorities set |
-| SRS | Features trace to PRD, use cases complete |
-| SDS | Components trace to SRS, APIs defined |
-| Issues | Dependencies valid, no cycles |
-| Implementation | Tests pass, lint clean, build succeeds |
-| Review | Coverage > 80%, no security issues |
+| Stage          | Validation                                |
+| -------------- | ----------------------------------------- |
+| Collection     | Required fields present, format valid     |
+| PRD            | All requirements have IDs, priorities set |
+| SRS            | Features trace to PRD, use cases complete |
+| SDS            | Components trace to SRS, APIs defined     |
+| Issues         | Dependencies valid, no cycles             |
+| Implementation | Tests pass, lint clean, build succeeds    |
+| Review         | Coverage > 80%, no security issues        |
 
 ### Checkpoint Data
 
 ```yaml
 # checkpoint.yaml
 pipeline:
-  mode: "greenfield"
-  started_at: "2025-01-01T00:00:00Z"
-  current_stage: "srs_generation"
+  mode: 'greenfield'
+  started_at: '2025-01-01T00:00:00Z'
+  current_stage: 'srs_generation'
 
 completed_stages:
-  - name: "collection"
-    completed_at: "2025-01-01T00:05:00Z"
-    output: "info/collected_info.yaml"
+  - name: 'collection'
+    completed_at: '2025-01-01T00:05:00Z'
+    output: 'info/collected_info.yaml'
 
-  - name: "prd_generation"
-    completed_at: "2025-01-01T00:15:00Z"
-    output: "documents/prd.md"
+  - name: 'prd_generation'
+    completed_at: '2025-01-01T00:15:00Z'
+    output: 'documents/prd.md'
 
 recoverable: true
-last_checkpoint: "2025-01-01T00:15:00Z"
+last_checkpoint: '2025-01-01T00:15:00Z'
 ```
 
 ---
@@ -422,8 +422,8 @@ last_checkpoint: "2025-01-01T00:15:00Z"
 
 - [Architecture Overview](./overview.md) - System architecture
 - [Agent Communication](./agent-communication.md) - Communication patterns
-- [Schema Reference](../reference/schemas/) - Data schemas
+- [Schema Definitions](../../schemas/) - JSON configuration and pipeline schemas
 
 ---
 
-*Part of [AD-SDLC Architecture Documentation](./overview.md)*
+_Part of [AD-SDLC Architecture Documentation](./overview.md)_

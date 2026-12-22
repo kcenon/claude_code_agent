@@ -18,6 +18,7 @@ prd/
 ## Document Contents
 
 Each PRD includes:
+
 - Executive Summary
 - Problem Statement
 - Solution Overview
@@ -35,5 +36,5 @@ Each PRD includes:
 
 ## See Also
 
-- [PRD Template](../../.ad-sdlc/templates/prd-template.md)
+- [PRD Writer Agent](../../.claude/agents/prd-writer.md) (generates `.ad-sdlc/templates/prd-template.md`)
 - [PRD-001: Agent-Driven SDLC](../PRD-001-agent-driven-sdlc.md)

@@ -15,6 +15,7 @@ Collector → PRD Writer → SRS Writer → GitHub Repo Setup → SDS Writer →
 ## Purpose
 
 The GitHub Repo Setup Agent:
+
 1. Extracts project information from PRD and SRS documents
 2. Generates comprehensive README.md with project overview
 3. Selects and generates appropriate LICENSE file
@@ -45,55 +46,55 @@ The GitHub Repo Setup Agent:
 
 ```yaml
 github_repo:
-  name: string              # Repository name (kebab-case)
-  owner: string             # GitHub username or organization
-  url: string               # Full repository URL
+  name: string # Repository name (kebab-case)
+  owner: string # GitHub username or organization
+  url: string # Full repository URL
   visibility: public
-  created_at: datetime      # ISO 8601 format
+  created_at: datetime # ISO 8601 format
 
   configuration:
-    description: string     # Short description from PRD
-    topics: list            # Topic tags for discoverability
+    description: string # Short description from PRD
+    topics: list # Topic tags for discoverability
     has_issues: true
     has_projects: true
     default_branch: main
 
   initial_files:
     readme: true
-    license: string         # MIT, Apache-2.0, GPL-3.0, etc.
-    gitignore: string       # Template name (e.g., Node, Python)
+    license: string # MIT, Apache-2.0, GPL-3.0, etc.
+    gitignore: string # Template name (e.g., Node, Python)
 
   initial_commit:
     sha: string
     message: string
 
   status: success|failed
-  error_message: string     # Only if status is failed
+  error_message: string # Only if status is failed
 ```
 
 ## Supported Licenses
 
-| License | SPDX ID | Description |
-|---------|---------|-------------|
-| MIT | MIT | Permissive, simple and short |
-| Apache 2.0 | Apache-2.0 | Permissive with patent grant |
-| GPL 3.0 | GPL-3.0-only | Copyleft, derivative works must be GPL |
-| BSD 3-Clause | BSD-3-Clause | Permissive, no endorsement clause |
-| ISC | ISC | Simplified MIT/BSD license |
-| Unlicense | Unlicense | Public domain dedication |
+| License      | SPDX ID      | Description                            |
+| ------------ | ------------ | -------------------------------------- |
+| MIT          | MIT          | Permissive, simple and short           |
+| Apache 2.0   | Apache-2.0   | Permissive with patent grant           |
+| GPL 3.0      | GPL-3.0-only | Copyleft, derivative works must be GPL |
+| BSD 3-Clause | BSD-3-Clause | Permissive, no endorsement clause      |
+| ISC          | ISC          | Simplified MIT/BSD license             |
+| Unlicense    | Unlicense    | Public domain dedication               |
 
 ## .gitignore Generation
 
 Technology detection maps SRS technology stack to templates:
 
-| Technology | Template |
-|------------|----------|
-| TypeScript/JavaScript | Node |
-| Python | Python |
-| Java | Java |
-| Go | Go |
-| Rust | Rust |
-| C/C++ | C++ |
+| Technology            | Template |
+| --------------------- | -------- |
+| TypeScript/JavaScript | Node     |
+| Python                | Python   |
+| Java                  | Java     |
+| Go                    | Go       |
+| Rust                  | Rust     |
+| C/C++                 | C++      |
 
 ## GitHub CLI Commands
 
@@ -128,13 +129,13 @@ gh repo edit {owner}/{repo-name} \
 
 ## Error Handling
 
-| Error | Cause | Resolution |
-|-------|-------|------------|
-| GitHubAuthError | gh not authenticated | Run `gh auth login` |
-| RepoNameTakenError | Repository name exists | Suggest alternative names |
-| NetworkError | Connection issues | Retry with exponential backoff |
-| PermissionDeniedError | Insufficient permissions | Check required permissions |
-| InvalidProjectNameError | Invalid characters | Sanitize to valid name |
+| Error                   | Cause                    | Resolution                     |
+| ----------------------- | ------------------------ | ------------------------------ |
+| GitHubAuthError         | gh not authenticated     | Run `gh auth login`            |
+| RepoNameTakenError      | Repository name exists   | Suggest alternative names      |
+| NetworkError            | Connection issues        | Retry with exponential backoff |
+| PermissionDeniedError   | Insufficient permissions | Check required permissions     |
+| InvalidProjectNameError | Invalid characters       | Sanitize to valid name         |
 
 ## Configuration
 
@@ -142,7 +143,7 @@ gh repo edit {owner}/{repo-name} \
 # .ad-sdlc/config/workflow.yaml
 agents:
   github-repo-setup:
-    model: "sonnet"
+    model: 'sonnet'
     tools:
       - Read
       - Write
@@ -151,9 +152,9 @@ agents:
       - Grep
       - Bash
     repository:
-      visibility: "public"
-      default_branch: "main"
-      default_license: "MIT"
+      visibility: 'public'
+      default_branch: 'main'
+      default_license: 'MIT'
     github:
       require_auth: true
       add_topics: true
@@ -180,6 +181,6 @@ The GitHub Repo Setup Agent ensures:
 ## Related Documentation
 
 - [SRS Writer Agent](srs-writer.md)
-- [SDS Writer Agent](sds-writer.md)
+- [SDS Writer Agent](../.claude/agents/sds-writer.md)
 - [Issue Generator Agent](issue-generator.md)
 - [System Architecture](system-architecture.md)

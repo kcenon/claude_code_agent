@@ -462,7 +462,7 @@ run: |
 
 - [Quickstart Guide](quickstart.md)
 - [Configuration Reference](reference/06_configuration.md)
-- [Scripts README](.ad-sdlc/scripts/README.md)
+- [Scripts README](../scripts/README.md)
 - [Claude Code CLI Reference](https://code.claude.com/docs/en/cli-reference)
 
 ---

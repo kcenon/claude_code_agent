@@ -433,7 +433,7 @@ try {
 ## Related Documentation
 
 - [Data Flow](./data-flow.md) - Complete data flow diagrams
-- [Scratchpad Schema Reference](../reference/schemas/scratchpad.md)
+- [Scratchpad Backends](../scratchpad-backends.md) and [Scratchpad Schemas](../../src/scratchpad/schemas.ts) - Scratchpad storage and schema definitions
 - [Agent Reference](../reference/agents/) - Individual agent documentation
 
 ---

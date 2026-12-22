@@ -25,57 +25,57 @@ This directory contains detailed reference documentation for all AD-SDLC agents.
 
 ### Orchestration
 
-| Agent | File | Description |
-|-------|------|-------------|
+| Agent                | File                                                 | Description                         |
+| -------------------- | ---------------------------------------------------- | ----------------------------------- |
 | AD-SDLC Orchestrator | [ad-sdlc-orchestrator.md](./ad-sdlc-orchestrator.md) | Coordinates full pipeline execution |
 
 ### Document Generation Pipeline
 
-| Agent | File | Description |
-|-------|------|-------------|
-| Collector | [collector.md](./collector.md) | Gathers requirements from multiple sources |
-| PRD Writer | [prd-writer.md](./prd-writer.md) | Generates Product Requirements Document |
-| SRS Writer | [srs-writer.md](./srs-writer.md) | Generates Software Requirements Specification |
-| SDS Writer | [sds-writer.md](./sds-writer.md) | Generates Software Design Specification |
+| Agent      | File                                                   | Description                                   |
+| ---------- | ------------------------------------------------------ | --------------------------------------------- |
+| Collector  | [collector.md](./collector.md)                         | Gathers requirements from multiple sources    |
+| PRD Writer | [prd-writer.md](../../../.claude/agents/prd-writer.md) | Generates Product Requirements Document       |
+| SRS Writer | [srs-writer.md](../../../.claude/agents/srs-writer.md) | Generates Software Requirements Specification |
+| SDS Writer | [sds-writer.md](../../../.claude/agents/sds-writer.md) | Generates Software Design Specification       |
 
 ### Document Update Pipeline
 
-| Agent | File | Description |
-|-------|------|-------------|
-| PRD Updater | [prd-updater.md](./prd-updater.md) | Incremental PRD modifications |
-| SRS Updater | [srs-updater.md](./srs-updater.md) | Incremental SRS modifications |
-| SDS Updater | [sds-updater.md](./sds-updater.md) | Incremental SDS modifications |
+| Agent       | File                                                     | Description                   |
+| ----------- | -------------------------------------------------------- | ----------------------------- |
+| PRD Updater | [prd-updater.md](../../../.claude/agents/prd-updater.md) | Incremental PRD modifications |
+| SRS Updater | [srs-updater.md](../../../.claude/agents/srs-updater.md) | Incremental SRS modifications |
+| SDS Updater | [sds-updater.md](../../../.claude/agents/sds-updater.md) | Incremental SDS modifications |
 
 ### Infrastructure Pipeline
 
-| Agent | File | Description |
-|-------|------|-------------|
-| Project Initializer | [project-initializer.md](./project-initializer.md) | Creates .ad-sdlc directory structure and config files |
-| Mode Detector | [mode-detector.md](./mode-detector.md) | Detects greenfield vs enhancement mode |
-| Repo Detector | [repo-detector.md](./repo-detector.md) | Detects existing vs new repository |
-| GitHub Repo Setup | [github-repo-setup.md](./github-repo-setup.md) | Creates and configures GitHub repository |
+| Agent               | File                                                                     | Description                                           |
+| ------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------- |
+| Project Initializer | [project-initializer.md](../../../.claude/agents/project-initializer.md) | Creates .ad-sdlc directory structure and config files |
+| Mode Detector       | [mode-detector.md](../../../.claude/agents/mode-detector.md)             | Detects greenfield vs enhancement mode                |
+| Repo Detector       | [repo-detector.md](../../../.claude/agents/repo-detector.md)             | Detects existing vs new repository                    |
+| GitHub Repo Setup   | [github-repo-setup.md](../../../.claude/agents/github-repo-setup.md)     | Creates and configures GitHub repository              |
 
 ### Analysis Pipeline
 
-| Agent | File | Description |
-|-------|------|-------------|
-| Document Reader | [document-reader.md](./document-reader.md) | Parses existing documentation |
-| Codebase Analyzer | [codebase-analyzer.md](./codebase-analyzer.md) | Analyzes code structure |
-| Code Reader | [code-reader.md](./code-reader.md) | Extracts code inventory |
-| Impact Analyzer | [impact-analyzer.md](./impact-analyzer.md) | Assesses change impact |
-| Doc-Code Comparator | [comparator.md](./comparator.md) | Compares docs vs code |
+| Agent               | File                                                                     | Description                   |
+| ------------------- | ------------------------------------------------------------------------ | ----------------------------- |
+| Document Reader     | [document-reader.md](../../../.claude/agents/document-reader.md)         | Parses existing documentation |
+| Codebase Analyzer   | [codebase-analyzer.md](../../../.claude/agents/codebase-analyzer.md)     | Analyzes code structure       |
+| Code Reader         | [code-reader.md](../../../.claude/agents/code-reader.md)                 | Extracts code inventory       |
+| Impact Analyzer     | [impact-analyzer.md](../../../.claude/agents/impact-analyzer.md)         | Assesses change impact        |
+| Doc-Code Comparator | [doc-code-comparator.md](../../../.claude/agents/doc-code-comparator.md) | Compares docs vs code         |
 
 ### Execution Pipeline
 
-| Agent | File | Description |
-|-------|------|-------------|
-| Issue Reader | [issue-reader.md](./issue-reader.md) | Imports existing GitHub issues |
-| Issue Generator | [issue-generator.md](./issue-generator.md) | Creates GitHub issues |
-| Controller | [controller.md](./controller.md) | Orchestrates work distribution |
-| Worker | [worker.md](./worker.md) | Implements code for issues |
-| PR Reviewer | [pr-reviewer.md](./pr-reviewer.md) | Reviews and merges PRs |
-| CI Fixer | [ci-fixer.md](./ci-fixer.md) | Automatically diagnoses and fixes CI failures |
-| Regression Tester | [regression-tester.md](./regression-tester.md) | Validates existing functionality |
+| Agent             | File                                                                 | Description                                   |
+| ----------------- | -------------------------------------------------------------------- | --------------------------------------------- |
+| Issue Reader      | [issue-reader.md](../../../.claude/agents/issue-reader.md)           | Imports existing GitHub issues                |
+| Issue Generator   | [issue-generator.md](../../../.claude/agents/issue-generator.md)     | Creates GitHub issues                         |
+| Controller        | [controller.md](./controller.md)                                     | Orchestrates work distribution                |
+| Worker            | [worker.md](./worker.md)                                             | Implements code for issues                    |
+| PR Reviewer       | [pr-reviewer.md](../../../.claude/agents/pr-reviewer.md)             | Reviews and merges PRs                        |
+| CI Fixer          | [ci-fixer.md](./ci-fixer.md)                                         | Automatically diagnoses and fixes CI failures |
+| Regression Tester | [regression-tester.md](../../../.claude/agents/regression-tester.md) | Validates existing functionality              |
 
 ---
 
@@ -83,32 +83,38 @@ This directory contains detailed reference documentation for all AD-SDLC agents.
 
 Each agent document follows this structure:
 
-```markdown
+````markdown
 # {Agent Name}
 
 ## Overview
+
 Brief description of the agent's purpose.
 
 ## Configuration
 
 ### Agent Definition
+
 Location: `.claude/agents/{agent-name}.md`
 
 ### YAML Configuration
+
 ```yaml
 # agents.yaml entry
-{agent-id}:
+{ agent-id }:
   model: sonnet
   timeout: 300000
   # ...
 ```
+````
 
 ## Input
 
 ### Source
+
 Where the agent reads its input from.
 
 ### Schema
+
 ```yaml
 # Input schema
 ```
@@ -116,9 +122,11 @@ Where the agent reads its input from.
 ## Output
 
 ### Destination
+
 Where the agent writes its output.
 
 ### Schema
+
 ```yaml
 # Output schema
 ```
@@ -126,32 +134,39 @@ Where the agent writes its output.
 ## Behavior
 
 ### Processing Steps
+
 1. Step 1
 2. Step 2
 3. ...
 
 ### Decision Points
+
 - Decision 1
 - Decision 2
 
 ## Error Handling
 
 ### Recoverable Errors
+
 - Error type and recovery action
 
 ### Non-Recoverable Errors
+
 - Error type and user action required
 
 ## Examples
 
 ### Basic Usage
+
 ```
 Example input and output
 ```
 
 ## Related Agents
+
 - Dependencies
 - Dependents
+
 ```
 
 ---
@@ -163,38 +178,43 @@ Example input and output
 The AD-SDLC Orchestrator can manage the entire pipeline automatically:
 
 ```
+
 AD-SDLC Orchestrator
 └── Automatically invokes all agents in correct sequence
-    ├── Greenfield Pipeline (new projects)
-    ├── Enhancement Pipeline (existing projects)
-    └── Import Pipeline (existing GitHub issues)
+├── Greenfield Pipeline (new projects)
+├── Enhancement Pipeline (existing projects)
+└── Import Pipeline (existing GitHub issues)
+
 ```
 
 ### Agent Execution Order (Greenfield)
 
 ```
-1. Project Initializer  # Creates .ad-sdlc directory structure
+
+1. Project Initializer # Creates .ad-sdlc directory structure
 2. Mode Detector
 3. Collector
 4. PRD Writer
 5. SRS Writer
 6. Repo Detector
-7. GitHub Repo Setup  (conditional: skipped if existing repo)
+7. GitHub Repo Setup (conditional: skipped if existing repo)
 8. SDS Writer
 9. Issue Generator
 10. Controller
 11. Worker(s) [parallel]
 12. PR Reviewer
+
 ```
 
 ### Agent Execution Order (Enhancement)
 
 ```
-1. Project Initializer  # Creates .ad-sdlc directory structure (if needed)
+
+1. Project Initializer # Creates .ad-sdlc directory structure (if needed)
 2. Mode Detector
-3. Document Reader  ┐
+3. Document Reader ┐
    Codebase Analyzer├── [parallel]
-   Code Reader      ┘
+   Code Reader ┘
 4. Doc-Code Comparator
 5. Impact Analyzer
 6. PRD Updater
@@ -202,21 +222,24 @@ AD-SDLC Orchestrator
 8. SDS Updater
 9. Issue Generator
 10. Controller
-11. Worker(s)        ┐
+11. Worker(s) ┐
     Regression Tester├── [parallel]
-12. PR Reviewer      ┘
-13. CI Fixer         # On CI failure (delegated from PR Reviewer)
+12. PR Reviewer ┘
+13. CI Fixer # On CI failure (delegated from PR Reviewer)
+
 ```
 
 ### Agent Execution Order (Import)
 
 ```
-1. Project Initializer  # Creates .ad-sdlc directory structure (if needed)
-2. Mode Detector        # Confirms import mode (auto-detect or explicit)
-3. Issue Reader         # Imports existing GitHub issues (with optional filters)
-4. Controller           # Orchestrates work distribution
+
+1. Project Initializer # Creates .ad-sdlc directory structure (if needed)
+2. Mode Detector # Confirms import mode (auto-detect or explicit)
+3. Issue Reader # Imports existing GitHub issues (with optional filters)
+4. Controller # Orchestrates work distribution
 5. Worker(s) [parallel]
 6. PR Reviewer
+
 ```
 
 **Import Mode Detection Keywords:**
@@ -271,3 +294,4 @@ See [Configuration Reference](../configuration/) for details.
 ---
 
 *Part of [AD-SDLC Reference Documentation](../README.md)*
+```

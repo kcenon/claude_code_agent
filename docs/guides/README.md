@@ -102,9 +102,9 @@
 ## Quick Links
 
 - [Reference Documentation](../reference/README.md)
-- [Example Projects](../examples/README.md)
+- [Observability Examples](../../examples/observability/README.md)
 - [한글 레퍼런스](../reference/README.kr.md)
-- [예제 프로젝트](../examples/README.kr.md)
+- [설정 예제](../../examples/config/agents.yaml)
 
 ---
 

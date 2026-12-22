@@ -294,8 +294,8 @@ If regression tests fail unexpectedly:
 
 ## Related Documentation
 
-- [Mode Detection Configuration](../reference/mode-detection.md)
+- [Mode Detection Agent](../../.claude/agents/mode-detector.md)
 - [Document Reader Agent](../document-reader.md)
 - [Codebase Analyzer Agent](../codebase-analyzer.md)
-- [Impact Analyzer Agent](../reference/impact-analyzer.md)
+- [Impact Analyzer Agent](../../.claude/agents/impact-analyzer.md)
 - [Regression Tester Agent](../regression-tester.md)

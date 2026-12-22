@@ -33,18 +33,21 @@ Be specific about:
 ### Positive
 
 <!-- Benefits of this decision -->
+
 - Benefit 1
 - Benefit 2
 
 ### Negative
 
 <!-- Drawbacks and risks -->
+
 - Drawback 1
 - Drawback 2
 
 ### Neutral
 
 <!-- Side effects that are neither good nor bad -->
+
 - Side effect 1
 
 ## Alternatives Considered
@@ -54,10 +57,12 @@ Be specific about:
 **Description:** Brief description of the alternative approach.
 
 **Pros:**
+
 - Pro 1
 - Pro 2
 
 **Cons:**
+
 - Con 1
 - Con 2
 
@@ -68,10 +73,12 @@ Be specific about:
 **Description:** Brief description of the alternative approach.
 
 **Pros:**
+
 - Pro 1
 - Pro 2
 
 **Cons:**
+
 - Con 1
 - Con 2
 
@@ -80,7 +87,8 @@ Be specific about:
 ## References
 
 <!-- Links to related resources -->
+
 - Related code: `src/module/file.ts`
 - Related issue: #123
-- External documentation: [Link](url)
-- Related ADR: [ADR-XXXX](ADR-XXXX-title.md)
+- External documentation: `[Link](url)`
+- Related ADR: `[ADR-XXXX](ADR-XXXX-title.md)`

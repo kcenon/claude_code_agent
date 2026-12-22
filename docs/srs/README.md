@@ -18,6 +18,7 @@ srs/
 ## Document Contents
 
 Each SRS includes:
+
 - Introduction and Scope
 - System Overview
 - Feature Specifications (SF-XXX)
@@ -30,6 +31,7 @@ Each SRS includes:
 ## Traceability
 
 SRS documents maintain traceability to PRD:
+
 - Each Feature (SF-XXX) links to PRD requirements
 - Use Cases reference Features
 - Acceptance Criteria are testable
@@ -42,5 +44,5 @@ SRS documents maintain traceability to PRD:
 
 ## See Also
 
-- [SRS Template](../../.ad-sdlc/templates/srs-template.md)
+- [SRS Writer Agent](../../.claude/agents/srs-writer.md) (generates `.ad-sdlc/templates/srs-template.md`)
 - [SRS-001: Agent-Driven SDLC](../SRS-001-agent-driven-sdlc.md)

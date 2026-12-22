@@ -168,7 +168,7 @@ The default criteria set is exported as `DEFAULT_CRITERIA` from `ComparisonGener
 
 ## Related Documentation
 
-- [SDS Writer Agent](sds-writer.md)
+- [SDS Writer Agent](../.claude/agents/sds-writer.md)
 - [Threat Model Writer Agent](threat-model-writer.md) — runs in parallel with this agent
 - [Issue Generator](issue-generator.md)
 - [Architecture Decision Records](adr/README.md) — complementary, post-hoc architectural decisions

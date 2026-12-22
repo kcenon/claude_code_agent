@@ -15,32 +15,32 @@
 
 ### 문서 생성 파이프라인
 
-| 에이전트 | 파일 | 설명 |
-|----------|------|------|
-| Collector | [collector.md](./collector.md) | 다양한 소스에서 요구사항 수집 |
-| PRD Writer | [prd-writer.md](./prd-writer.md) | 제품 요구사항 문서 생성 |
+| 에이전트   | 파일                             | 설명                          |
+| ---------- | -------------------------------- | ----------------------------- |
+| Collector  | [collector.md](./collector.md)   | 다양한 소스에서 요구사항 수집 |
+| PRD Writer | [prd-writer.md](./prd-writer.md) | 제품 요구사항 문서 생성       |
 | SRS Writer | [srs-writer.md](./srs-writer.md) | 소프트웨어 요구사항 명세 생성 |
-| SDS Writer | [sds-writer.md](./sds-writer.md) | 소프트웨어 설계 명세 생성 |
+| SDS Writer | [sds-writer.md](./sds-writer.md) | 소프트웨어 설계 명세 생성     |
 
 ### 인프라 파이프라인
 
-| 에이전트 | 파일 | 설명 |
-|----------|------|------|
-| Project Initializer | [project-initializer.md](./project-initializer.md) | .ad-sdlc 디렉토리 구조 및 설정 파일 생성 |
-| Mode Detector | [mode-detector.md](./mode-detector.md) | Greenfield vs Enhancement 모드 감지 |
-| GitHub Repo Setup | [github-repo-setup.md](./github-repo-setup.md) | GitHub 저장소 생성 및 구성 |
+| 에이전트            | 파일                                                                        | 설명                                     |
+| ------------------- | --------------------------------------------------------------------------- | ---------------------------------------- |
+| Project Initializer | [project-initializer.md](../../../../.claude/agents/project-initializer.md) | .ad-sdlc 디렉토리 구조 및 설정 파일 생성 |
+| Mode Detector       | [mode-detector.md](../../../../.claude/agents/mode-detector.md)             | Greenfield vs Enhancement 모드 감지      |
+| GitHub Repo Setup   | [github-repo-setup.md](./github-repo-setup.md)                              | GitHub 저장소 생성 및 구성               |
 
 ### 실행 파이프라인
 
-| 에이전트 | 파일 | 설명 |
-|----------|------|------|
-| Issue Reader | [issue-reader.md](./issue-reader.md) | 기존 GitHub 이슈 가져오기 |
-| Issue Generator | [issue-generator.md](./issue-generator.md) | GitHub 이슈 생성 |
-| Controller | [controller.md](./controller.md) | 작업 분배 조율 |
-| Worker | [worker.md](./worker.md) | 이슈에 대한 코드 구현 |
-| PR Reviewer | [pr-reviewer.md](./pr-reviewer.md) | PR 검토 및 병합 |
-| CI Fixer | [ci-fixer.md](./ci-fixer.md) | CI 실패 자동 진단 및 수정 |
-| Code Reader | [code-reader.md](./code-reader.md) | 코드 인벤토리 추출 |
+| 에이전트        | 파일                                       | 설명                      |
+| --------------- | ------------------------------------------ | ------------------------- |
+| Issue Reader    | [issue-reader.md](./issue-reader.md)       | 기존 GitHub 이슈 가져오기 |
+| Issue Generator | [issue-generator.md](./issue-generator.md) | GitHub 이슈 생성          |
+| Controller      | [controller.md](./controller.md)           | 작업 분배 조율            |
+| Worker          | [worker.md](./worker.md)                   | 이슈에 대한 코드 구현     |
+| PR Reviewer     | [pr-reviewer.md](./pr-reviewer.md)         | PR 검토 및 병합           |
+| CI Fixer        | [ci-fixer.md](./ci-fixer.md)               | CI 실패 자동 진단 및 수정 |
+| Code Reader     | [code-reader.md](./code-reader.md)         | 코드 인벤토리 추출        |
 
 ---
 
@@ -63,4 +63,4 @@
 
 ---
 
-*[AD-SDLC 참조 문서](../../README.md)의 일부*
+_[AD-SDLC 참조 문서](../../README.md)의 일부_
