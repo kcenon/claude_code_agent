@@ -23,10 +23,7 @@ npm install ad-sdlc
 ## Basic Usage
 
 ```typescript
-import {
-  CodebaseAnalyzerAgent,
-  getCodebaseAnalyzerAgent,
-} from 'ad-sdlc';
+import { CodebaseAnalyzerAgent, getCodebaseAnalyzerAgent } from 'ad-sdlc';
 
 // Get singleton instance
 const agent = getCodebaseAnalyzerAgent();
@@ -64,6 +61,7 @@ async startSession(projectId: string, rootPath: string): Promise<CodebaseAnalysi
 ```
 
 **Parameters:**
+
 - `projectId`: Unique identifier for the project
 - `rootPath`: Root path of the project to analyze
 
@@ -141,6 +139,7 @@ The agent generates two output files:
 #### architecture_overview.yaml
 
 Contains architecture analysis including:
+
 - Architecture type and confidence
 - Detected patterns
 - Directory structure
@@ -151,6 +150,7 @@ Contains architecture analysis including:
 #### dependency_graph.json
 
 Contains dependency information including:
+
 - Module nodes
 - Dependency edges
 - External dependencies
@@ -159,16 +159,16 @@ Contains dependency information including:
 
 ## Supported Languages
 
-| Language | Import Detection | Dependency Resolution |
-|----------|-----------------|----------------------|
-| TypeScript | Full | Full |
-| JavaScript | Full | Full |
-| Python | Full | Full |
-| Java | Partial | Package-level |
-| Kotlin | Partial | Package-level |
-| Go | Full | Full |
-| Rust | Partial | Crate-level |
-| C/C++ | Partial | Header-based |
+| Language   | Import Detection | Dependency Resolution |
+| ---------- | ---------------- | --------------------- |
+| TypeScript | Full             | Full                  |
+| JavaScript | Full             | Full                  |
+| Python     | Full             | Full                  |
+| Java       | Partial          | Package-level         |
+| Kotlin     | Partial          | Package-level         |
+| Go         | Full             | Full                  |
+| Rust       | Partial          | Crate-level           |
+| C/C++      | Partial          | Header-based          |
 
 ## Architecture Detection
 
@@ -279,10 +279,7 @@ The Codebase Analyzer Agent works with other agents in the Enhancement Pipeline:
 4. **Doc-Code Comparator Agent**: Detects gaps between docs and code
 
 ```typescript
-import {
-  getDocumentReaderAgent,
-  getCodebaseAnalyzerAgent,
-} from 'ad-sdlc';
+import { getDocumentReaderAgent, getCodebaseAnalyzerAgent } from 'ad-sdlc';
 
 // Read existing documentation
 const docReader = getDocumentReaderAgent();
@@ -309,4 +306,4 @@ const codeResult = await codeAnalyzer.analyze();
 
 - [Document Reader Agent](./document-reader.md)
 - [System Architecture](./system-architecture.md)
-- [Enhancement Pipeline](./guides/enhancement-pipeline.md)
+- [Enhancement Pipeline](./guides/enhancement-mode.md)

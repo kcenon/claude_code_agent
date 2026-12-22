@@ -4,7 +4,7 @@ Thank you for your interest in contributing to AD-SDLC! This document provides g
 
 ## Code of Conduct
 
-Please read and follow our [Code of Conduct](CODE_OF_CONDUCT.md) to maintain a welcoming environment for all contributors.
+Be respectful, collaborative, and constructive in all issues, pull requests, and reviews to maintain a welcoming environment for all contributors.
 
 ## Getting Started
 

@@ -15,10 +15,7 @@ The Architecture Generator is part of the SDS Writer Agent pipeline. It transfor
 ## Quick Start
 
 ```typescript
-import {
-  ArchitectureGenerator,
-  getArchitectureGenerator,
-} from 'ad-sdlc';
+import { ArchitectureGenerator, getArchitectureGenerator } from 'ad-sdlc';
 
 // Create generator instance
 const generator = new ArchitectureGenerator();
@@ -40,16 +37,16 @@ const markdown = generator.designToMarkdown(design);
 
 The analyzer supports the following architecture patterns:
 
-| Pattern | Description | Best For |
-|---------|-------------|----------|
+| Pattern                    | Description                                       | Best For                            |
+| -------------------------- | ------------------------------------------------- | ----------------------------------- |
 | `hierarchical-multi-agent` | Multi-agent systems with orchestrator and workers | AI/ML pipelines, complex automation |
-| `pipeline` | Sequential stage processing | Data transformation, ETL |
-| `event-driven` | Publish/subscribe with message broker | Loose coupling, real-time systems |
-| `microservices` | Independent, deployable services | Scalable, distributed systems |
-| `layered` | Presentation, business, data layers | Traditional applications |
-| `hexagonal` | Ports and adapters | Testable, domain-focused apps |
-| `cqrs` | Command Query Responsibility Segregation | Read-heavy systems |
-| `scratchpad` | File-based state sharing | Agent systems, workflows |
+| `pipeline`                 | Sequential stage processing                       | Data transformation, ETL            |
+| `event-driven`             | Publish/subscribe with message broker             | Loose coupling, real-time systems   |
+| `microservices`            | Independent, deployable services                  | Scalable, distributed systems       |
+| `layered`                  | Presentation, business, data layers               | Traditional applications            |
+| `hexagonal`                | Ports and adapters                                | Testable, domain-focused apps       |
+| `cqrs`                     | Command Query Responsibility Segregation          | Read-heavy systems                  |
+| `scratchpad`               | File-based state sharing                          | Agent systems, workflows            |
 
 ## Components
 
@@ -67,8 +64,8 @@ const parser = new SRSParser({
 });
 
 const srs = parser.parse(srsContent);
-console.log(srs.features);  // System features
-console.log(srs.nfrs);      // Non-functional requirements
+console.log(srs.features); // System features
+console.log(srs.nfrs); // Non-functional requirements
 console.log(srs.constraints); // Constraints
 ```
 
@@ -82,10 +79,10 @@ import { ArchitectureAnalyzer } from 'ad-sdlc';
 const analyzer = new ArchitectureAnalyzer('layered');
 const analysis = analyzer.analyze(srs);
 
-console.log(analysis.primaryPattern);      // Recommended pattern
-console.log(analysis.supportingPatterns);  // Compatible patterns
-console.log(analysis.recommendations);     // Scored recommendations
-console.log(analysis.concerns);            // Architectural concerns
+console.log(analysis.primaryPattern); // Recommended pattern
+console.log(analysis.supportingPatterns); // Compatible patterns
+console.log(analysis.recommendations); // Scored recommendations
+console.log(analysis.concerns); // Architectural concerns
 ```
 
 ### DiagramGenerator
@@ -105,6 +102,7 @@ for (const diagram of diagrams) {
 ```
 
 Generated diagram types:
+
 - `architecture-overview`: High-level system architecture
 - `component-interaction`: Component communication flows
 - `deployment`: Deployment architecture
@@ -127,6 +125,7 @@ for (const layer of stack.layers) {
 ```
 
 Technology layers:
+
 - `runtime`: Node.js, Python, Go, Rust
 - `framework`: Express, FastAPI, NestJS, etc.
 - `database`: PostgreSQL, MongoDB, SQLite
@@ -175,6 +174,7 @@ fs.writeFileSync('architecture.md', markdown);
 ```
 
 The markdown includes:
+
 1. Architecture Overview
 2. Pattern Analysis with scores
 3. Technology Stack table
@@ -186,8 +186,8 @@ The markdown includes:
 
 ```typescript
 interface ArchitectureGeneratorConfig {
-  scratchpadDir?: string;  // Default: '.ad-sdlc/scratchpad/documents'
-  outputDir?: string;      // Default: 'docs/sds'
+  scratchpadDir?: string; // Default: '.ad-sdlc/scratchpad/documents'
+  outputDir?: string; // Default: 'docs/sds'
   defaultOptions?: ArchitectureGeneratorOptions;
 }
 
@@ -256,6 +256,6 @@ const outputPath = generator.saveDesign(design, projectId);
 
 ## Related Documentation
 
-- [SDS Writer Agent](./agents/sds-writer.md)
+- [SDS Writer Agent](../.claude/agents/sds-writer.md)
 - [Issue Generator](./issue-generator.md)
 - [System Architecture](./system-architecture.md)

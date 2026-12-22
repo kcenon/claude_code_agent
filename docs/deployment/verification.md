@@ -231,7 +231,7 @@ ad-sdlc validate
 
 After successful verification:
 
-1. [Run your first pipeline](../guides/quickstart.md)
+1. [Run your first pipeline](../quickstart.md)
 2. [Customize configuration](./configuration.md)
 3. [Read agent documentation](../reference/agents/)
 

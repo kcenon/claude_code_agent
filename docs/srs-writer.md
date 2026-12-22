@@ -158,7 +158,7 @@ srs_writer:
 
 ## Related Documentation
 
-- [PRD Writer Agent](prd-writer.md)
+- [PRD Writer Agent](../.claude/agents/prd-writer.md)
 - [Architecture Generator](architecture-generator.md)
 - [Issue Generator](issue-generator.md)
-- [Analysis Pipeline](analysis-pipeline.md)
+- [Analysis Orchestrator](analysis-orchestrator.md)

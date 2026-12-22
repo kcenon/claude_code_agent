@@ -126,7 +126,7 @@ sdp_writer:
 
 ## Related Documentation
 
-- [PRD Writer Agent](prd-writer.md)
+- [PRD Writer Agent](../.claude/agents/prd-writer.md)
 - [SRS Writer Agent](srs-writer.md)
-- [SDS Writer Agent](sds-writer.md)
+- [SDS Writer Agent](../.claude/agents/sds-writer.md)
 - [Issue Generator](issue-generator.md)

@@ -29,13 +29,13 @@ The State Manager follows the **Facade Pattern**, coordinating five focused sub-
   └──────────┘└──────────┘└──────────┘└──────────┘└──────────┘
 ```
 
-| Module | Responsibility | Size |
-|--------|----------------|------|
-| **StateMachine** | State transitions, validation rules | ~8KB |
-| **StatePersistence** | File I/O, locking, CRUD | ~14KB |
-| **StateHistory** | History tracking, checkpoints | ~11KB |
-| **StateWatcher** | File watching, notifications | ~7KB |
-| **StateRecovery** | Skip, recovery, admin override | ~12KB |
+| Module               | Responsibility                      | Size  |
+| -------------------- | ----------------------------------- | ----- |
+| **StateMachine**     | State transitions, validation rules | ~8KB  |
+| **StatePersistence** | File I/O, locking, CRUD             | ~14KB |
+| **StateHistory**     | History tracking, checkpoints       | ~11KB |
+| **StateWatcher**     | File watching, notifications        | ~7KB  |
+| **StateRecovery**    | Skip, recovery, admin override      | ~12KB |
 
 ### Direct Module Access
 
@@ -43,14 +43,14 @@ For advanced use cases, sub-modules can be imported directly:
 
 ```typescript
 import {
-  StateMachine,           // State transition logic
-  StatePersistence,       // File I/O operations
-  StateHistoryManager,    // History and checkpoints
-  StateWatcherManager,    // File watching
-  StateRecovery,          // Recovery operations
-  VALID_TRANSITIONS,      // Transition map constant
-  ENHANCED_TRANSITIONS,   // Enhanced rules constant
-  PIPELINE_STAGES,        // Pipeline stage order
+  StateMachine, // State transition logic
+  StatePersistence, // File I/O operations
+  StateHistoryManager, // History and checkpoints
+  StateWatcherManager, // File watching
+  StateRecovery, // Recovery operations
+  VALID_TRANSITIONS, // Transition map constant
+  ENHANCED_TRANSITIONS, // Enhanced rules constant
+  PIPELINE_STAGES, // Pipeline stage order
 } from 'ad-sdlc';
 
 // Example: Use StateMachine directly for validation
@@ -112,22 +112,22 @@ ISSUES_CREATING → ISSUES_CREATED → IMPLEMENTING → PR_REVIEW → MERGED
 
 ### Valid Transitions
 
-| From State | Valid Transitions |
-|------------|------------------|
-| collecting | clarifying, prd_drafting, cancelled |
-| clarifying | collecting, prd_drafting, cancelled |
-| prd_drafting | prd_approved, collecting, cancelled |
-| prd_approved | srs_drafting, prd_drafting, cancelled |
-| srs_drafting | srs_approved, prd_approved, cancelled |
-| srs_approved | sds_drafting, srs_drafting, cancelled |
-| sds_drafting | sds_approved, srs_approved, cancelled |
-| sds_approved | issues_creating, sds_drafting, cancelled |
-| issues_creating | issues_created, sds_approved, cancelled |
-| issues_created | implementing, issues_creating, cancelled |
-| implementing | pr_review, issues_created, cancelled |
-| pr_review | merged, implementing, cancelled |
-| merged | (none - terminal state) |
-| cancelled | (none - terminal state) |
+| From State      | Valid Transitions                        |
+| --------------- | ---------------------------------------- |
+| collecting      | clarifying, prd_drafting, cancelled      |
+| clarifying      | collecting, prd_drafting, cancelled      |
+| prd_drafting    | prd_approved, collecting, cancelled      |
+| prd_approved    | srs_drafting, prd_drafting, cancelled    |
+| srs_drafting    | srs_approved, prd_approved, cancelled    |
+| srs_approved    | sds_drafting, srs_drafting, cancelled    |
+| sds_drafting    | sds_approved, srs_approved, cancelled    |
+| sds_approved    | issues_creating, sds_drafting, cancelled |
+| issues_creating | issues_created, sds_approved, cancelled  |
+| issues_created  | implementing, issues_creating, cancelled |
+| implementing    | pr_review, issues_created, cancelled     |
+| pr_review       | merged, implementing, cancelled          |
+| merged          | (none - terminal state)                  |
+| cancelled       | (none - terminal state)                  |
 
 ## API Reference
 
@@ -137,10 +137,10 @@ ISSUES_CREATING → ISSUES_CREATED → IMPLEMENTING → PR_REVIEW → MERGED
 
 ```typescript
 interface StateManagerOptions {
-  basePath?: string;        // Default: '.ad-sdlc/scratchpad'
-  enableLocking?: boolean;  // Default: true
-  lockTimeout?: number;     // Default: 5000 (ms)
-  enableHistory?: boolean;  // Default: true
+  basePath?: string; // Default: '.ad-sdlc/scratchpad'
+  enableLocking?: boolean; // Default: true
+  lockTimeout?: number; // Default: 5000 (ms)
+  enableHistory?: boolean; // Default: true
   maxHistoryEntries?: number; // Default: 50
 }
 ```
@@ -278,7 +278,7 @@ Create and restore snapshots of project state:
 // Create a checkpoint
 const checkpointId = await stateManager.createCheckpoint(
   '001',
-  'manual',  // trigger: 'auto' | 'manual' | 'recovery' | 'skip'
+  'manual', // trigger: 'auto' | 'manual' | 'recovery' | 'skip'
   'Before major changes'
 );
 
@@ -299,7 +299,7 @@ Skip optional stages when appropriate:
 const result = await stateManager.skipTo('001', 'sds_drafting', {
   reason: 'Simple project, SRS not needed',
   approvedBy: 'project-lead',
-  createCheckpoint: true,  // Default: true
+  createCheckpoint: true, // Default: true
 });
 
 console.log(result.skippedStages); // ['srs_drafting', 'srs_approved']
@@ -315,11 +315,7 @@ Go back to previous states when issues are found:
 
 ```typescript
 // Recover to a previous state (must be in recovery options)
-const result = await stateManager.recoverTo(
-  '001',
-  'prd_approved',
-  'Need to revise requirements'
-);
+const result = await stateManager.recoverTo('001', 'prd_approved', 'Need to revise requirements');
 
 // This automatically creates a checkpoint before recovery
 ```
@@ -331,7 +327,7 @@ Emergency operations for special circumstances:
 ```typescript
 // Force transition to any state
 await stateManager.adminOverride('001', {
-  action: 'force_transition',  // or 'force_skip', 'manual_correction'
+  action: 'force_transition', // or 'force_skip', 'manual_correction'
   targetState: 'implementing',
   reason: 'Emergency hotfix needed',
   authorizedBy: 'admin@example.com',
@@ -361,22 +357,22 @@ The State Manager provides specific error types:
 
 ```typescript
 import {
-  StateManagerError,      // Base error class
+  StateManagerError, // Base error class
   InvalidTransitionError, // Invalid state transition
-  StateNotFoundError,     // State not found
-  ProjectNotFoundError,   // Project not found
-  ProjectExistsError,     // Project already exists
-  StateValidationError,   // Validation failed
-  LockAcquisitionError,   // Could not acquire lock
-  HistoryError,           // History operation failed
-  WatchError,             // Watch operation failed
+  StateNotFoundError, // State not found
+  ProjectNotFoundError, // Project not found
+  ProjectExistsError, // Project already exists
+  StateValidationError, // Validation failed
+  LockAcquisitionError, // Could not acquire lock
+  HistoryError, // History operation failed
+  WatchError, // Watch operation failed
   // Recovery errors
-  InvalidSkipError,       // Invalid skip target
+  InvalidSkipError, // Invalid skip target
   RequiredStageSkipError, // Trying to skip required stages
-  CheckpointNotFoundError,// Checkpoint not found
+  CheckpointNotFoundError, // Checkpoint not found
   CheckpointValidationError, // Invalid checkpoint data
-  AdminAuthorizationError,// Admin auth failed
-  RecoveryError,          // General recovery failure
+  AdminAuthorizationError, // Admin auth failed
+  RecoveryError, // General recovery failure
 } from 'ad-sdlc';
 
 try {
@@ -420,10 +416,14 @@ console.log(`${history.entries.length} state changes recorded`);
 
 ```typescript
 // Set up watcher
-const watcher = stateManager.watchState('001', (event) => {
-  console.log(`Section ${event.section} changed at ${event.timestamp}`);
-  console.log('New value:', event.newValue);
-}, 'info');
+const watcher = stateManager.watchState(
+  '001',
+  (event) => {
+    console.log(`Section ${event.section} changed at ${event.timestamp}`);
+    console.log('New value:', event.newValue);
+  },
+  'info'
+);
 
 // Make changes (will trigger callback)
 await stateManager.setState('info', '001', { updated: true });
@@ -486,5 +486,5 @@ const path = scratchpad.getCollectedInfoPath('001');
 
 ## Related
 
-- [Scratchpad](./scratchpad.md) - Low-level file operations
-- [Schema Validation](./validation.md) - Data validation with Zod
+- [Scratchpad Backends](./scratchpad-backends.md) - Low-level storage backends and operations
+- [Schema Validation](../src/scratchpad/validation.ts) - Data validation with Zod

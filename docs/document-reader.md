@@ -15,11 +15,7 @@ The module includes:
 The document-reader module is included in the main `ad-sdlc` package:
 
 ```typescript
-import {
-  DocumentReaderAgent,
-  getDocumentReaderAgent,
-  resetDocumentReaderAgent,
-} from 'ad-sdlc';
+import { DocumentReaderAgent, getDocumentReaderAgent, resetDocumentReaderAgent } from 'ad-sdlc';
 ```
 
 ## DocumentReaderAgent
@@ -52,17 +48,17 @@ console.log(`Output: ${result.outputPath}`);
 
 ### Configuration Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `scratchpadBasePath` | string | `.ad-sdlc/scratchpad` | Base path for output files |
-| `docsBasePath` | string | `docs` | Base path for document files |
-| `prdSubdir` | string | `prd` | Subdirectory for PRD documents |
-| `srsSubdir` | string | `srs` | Subdirectory for SRS documents |
-| `sdsSubdir` | string | `sds` | Subdirectory for SDS documents |
-| `strictMode` | boolean | `false` | Strict parsing mode |
-| `extractTraceability` | boolean | `true` | Extract traceability mappings |
-| `calculateStatistics` | boolean | `true` | Calculate coverage statistics |
-| `maxFileSize` | number | `10485760` | Maximum file size (10MB) |
+| Option                | Type    | Default               | Description                    |
+| --------------------- | ------- | --------------------- | ------------------------------ |
+| `scratchpadBasePath`  | string  | `.ad-sdlc/scratchpad` | Base path for output files     |
+| `docsBasePath`        | string  | `docs`                | Base path for document files   |
+| `prdSubdir`           | string  | `prd`                 | Subdirectory for PRD documents |
+| `srsSubdir`           | string  | `srs`                 | Subdirectory for SRS documents |
+| `sdsSubdir`           | string  | `sds`                 | Subdirectory for SDS documents |
+| `strictMode`          | boolean | `false`               | Strict parsing mode            |
+| `extractTraceability` | boolean | `true`                | Extract traceability mappings  |
+| `calculateStatistics` | boolean | `true`                | Calculate coverage statistics  |
+| `maxFileSize`         | number  | `10485760`            | Maximum file size (10MB)       |
 
 ### Session Workflow
 
@@ -92,7 +88,7 @@ console.log(`SRS to SDS coverage: ${state.statistics.coverageSrsToSds * 100}%`);
 
 ```typescript
 interface FunctionalRequirement {
-  id: string;           // e.g., "FR-001"
+  id: string; // e.g., "FR-001"
   title: string;
   description: string;
   priority: 'P0' | 'P1' | 'P2' | 'P3';
@@ -100,7 +96,7 @@ interface FunctionalRequirement {
   userStory?: string;
   acceptanceCriteria?: string[];
   dependencies?: string[];
-  sourceLocation: string;  // e.g., "docs/prd/prd.md:25"
+  sourceLocation: string; // e.g., "docs/prd/prd.md:25"
 }
 ```
 
@@ -108,10 +104,11 @@ interface FunctionalRequirement {
 
 ```typescript
 interface NonFunctionalRequirement {
-  id: string;           // e.g., "NFR-001"
+  id: string; // e.g., "NFR-001"
   title: string;
   description: string;
-  category: 'performance' | 'security' | 'scalability' | 'usability' | 'reliability' | 'maintainability';
+  category:
+    'performance' | 'security' | 'scalability' | 'usability' | 'reliability' | 'maintainability';
   targetMetric?: string;
   priority: 'P0' | 'P1' | 'P2' | 'P3';
   status: 'active' | 'deprecated' | 'pending';
@@ -123,11 +120,11 @@ interface NonFunctionalRequirement {
 
 ```typescript
 interface SystemFeature {
-  id: string;           // e.g., "SF-001"
+  id: string; // e.g., "SF-001"
   name: string;
   description: string;
   useCases: string[];
-  sourceRequirements: string[];  // Links to FR-XXX, NFR-XXX
+  sourceRequirements: string[]; // Links to FR-XXX, NFR-XXX
   status: 'active' | 'deprecated' | 'pending';
   sourceLocation: string;
 }
@@ -137,13 +134,13 @@ interface SystemFeature {
 
 ```typescript
 interface SystemComponent {
-  id: string;           // e.g., "CMP-001"
+  id: string; // e.g., "CMP-001"
   name: string;
   type: 'service' | 'library' | 'module' | 'api';
   description: string;
   responsibilities: string[];
   dependencies: string[];
-  sourceFeatures: string[];  // Links to SF-XXX
+  sourceFeatures: string[]; // Links to SF-XXX
   sourceLocation: string;
 }
 ```
@@ -155,14 +152,14 @@ The agent automatically builds traceability mappings between documents:
 ```typescript
 // PRD to SRS traceability
 interface PRDToSRSTrace {
-  prdId: string;      // e.g., "FR-001"
-  srsIds: string[];   // e.g., ["SF-001", "SF-002"]
+  prdId: string; // e.g., "FR-001"
+  srsIds: string[]; // e.g., ["SF-001", "SF-002"]
 }
 
 // SRS to SDS traceability
 interface SRSToSDSTrace {
-  srsId: string;      // e.g., "SF-001"
-  sdsIds: string[];   // e.g., ["CMP-001"]
+  srsId: string; // e.g., "SF-001"
+  sdsIds: string[]; // e.g., ["CMP-001"]
 }
 ```
 
@@ -173,65 +170,65 @@ The agent generates a `current_state.yaml` file with the following structure:
 ```yaml
 current_state:
   project:
-    name: "Project Name"
-    version: "1.0.0"
-    last_updated: "2024-12-28T00:00:00Z"
+    name: 'Project Name'
+    version: '1.0.0'
+    last_updated: '2024-12-28T00:00:00Z'
 
   documents:
     prd:
-      path: "docs/prd/prd.md"
-      version: "1.0.0"
+      path: 'docs/prd/prd.md'
+      version: '1.0.0'
       item_count: 10
-      last_modified: "2024-12-28T00:00:00Z"
+      last_modified: '2024-12-28T00:00:00Z'
     srs:
-      path: "docs/srs/srs.md"
-      version: "1.0.0"
+      path: 'docs/srs/srs.md'
+      version: '1.0.0'
       item_count: 15
-      last_modified: "2024-12-28T00:00:00Z"
+      last_modified: '2024-12-28T00:00:00Z'
     sds:
-      path: "docs/sds/sds.md"
-      version: "1.0.0"
+      path: 'docs/sds/sds.md'
+      version: '1.0.0'
       item_count: 8
-      last_modified: "2024-12-28T00:00:00Z"
+      last_modified: '2024-12-28T00:00:00Z'
 
   requirements:
     functional:
-      - id: "FR-001"
-        title: "User Authentication"
-        description: "Users can authenticate..."
-        priority: "P0"
-        status: "active"
-        source_location: "docs/prd/prd.md:25"
+      - id: 'FR-001'
+        title: 'User Authentication'
+        description: 'Users can authenticate...'
+        priority: 'P0'
+        status: 'active'
+        source_location: 'docs/prd/prd.md:25'
     non_functional:
-      - id: "NFR-001"
-        title: "Performance"
-        category: "performance"
-        target_metric: "< 200ms response time"
-        priority: "P1"
-        status: "active"
-        source_location: "docs/prd/prd.md:50"
+      - id: 'NFR-001'
+        title: 'Performance'
+        category: 'performance'
+        target_metric: '< 200ms response time'
+        priority: 'P1'
+        status: 'active'
+        source_location: 'docs/prd/prd.md:50'
 
   features:
-    - id: "SF-001"
-      name: "Authentication Module"
-      description: "Handles user authentication"
-      source_requirements: ["FR-001"]
-      status: "active"
+    - id: 'SF-001'
+      name: 'Authentication Module'
+      description: 'Handles user authentication'
+      source_requirements: ['FR-001']
+      status: 'active'
 
   components:
-    - id: "CMP-001"
-      name: "AuthService"
-      type: "service"
-      description: "Authentication service"
-      source_features: ["SF-001"]
+    - id: 'CMP-001'
+      name: 'AuthService'
+      type: 'service'
+      description: 'Authentication service'
+      source_features: ['SF-001']
 
   traceability:
     prd_to_srs:
-      - prd_id: "FR-001"
-        srs_ids: ["SF-001"]
+      - prd_id: 'FR-001'
+        srs_ids: ['SF-001']
     srs_to_sds:
-      - srs_id: "SF-001"
-        sds_ids: ["CMP-001"]
+      - srs_id: 'SF-001'
+        sds_ids: ['CMP-001']
 
   statistics:
     total_requirements: 10
@@ -285,6 +282,6 @@ The generated `current_state.yaml` is used by downstream agents:
 ## Related Modules
 
 - [Collector Agent](./collector.md) - For initial information collection
-- [PRD Writer](./prd-writer.md) - For generating PRD documents
+- [PRD Writer](../.claude/agents/prd-writer.md) - For generating PRD documents
 - [SRS Writer](./srs-writer.md) - For generating SRS documents
-- [SDS Writer](./sds-writer.md) - For generating SDS documents
+- [SDS Writer](../.claude/agents/sds-writer.md) - For generating SDS documents

@@ -718,4 +718,4 @@ Error: Agent 'my-agent' timed out after 600000ms
 - [Workflow Configuration](../config.md)
 - [Enhancement Mode Guide](./enhancement-mode.md)
 - [System Architecture](../system-architecture.md)
-- [Agent Registry Reference](../reference/agents-yaml.md)
+- [Agent Registry Reference](../reference/configuration/agents-yaml.md)

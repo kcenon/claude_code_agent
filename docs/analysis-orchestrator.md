@@ -83,16 +83,16 @@ ad-sdlc analyze --project /path/to/project --output-format json
 
 ### Configuration Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `scratchpadBasePath` | string | `.ad-sdlc/scratchpad` | Base path for output files |
-| `parallelExecution` | boolean | `true` | Execute independent stages in parallel |
-| `continueOnError` | boolean | `true` | Continue pipeline on non-critical errors |
-| `maxRetries` | number | `3` | Maximum retry attempts for failed stages |
-| `stageTimeoutMs` | number | `300000` | Default timeout per stage (5 minutes) |
-| `stageTimeouts` | object | See below | Per-stage timeout overrides |
-| `circuitBreaker` | object | See below | Circuit breaker configuration |
-| `parallelExecutionConfig` | object | See below | Parallel execution configuration |
+| Option                    | Type    | Default               | Description                              |
+| ------------------------- | ------- | --------------------- | ---------------------------------------- |
+| `scratchpadBasePath`      | string  | `.ad-sdlc/scratchpad` | Base path for output files               |
+| `parallelExecution`       | boolean | `true`                | Execute independent stages in parallel   |
+| `continueOnError`         | boolean | `true`                | Continue pipeline on non-critical errors |
+| `maxRetries`              | number  | `3`                   | Maximum retry attempts for failed stages |
+| `stageTimeoutMs`          | number  | `300000`              | Default timeout per stage (5 minutes)    |
+| `stageTimeouts`           | object  | See below             | Per-stage timeout overrides              |
+| `circuitBreaker`          | object  | See below             | Circuit breaker configuration            |
+| `parallelExecutionConfig` | object  | See below             | Parallel execution configuration         |
 
 ### Parallel Execution Configuration
 
@@ -103,21 +103,21 @@ const orchestrator = new AnalysisOrchestratorAgent({
   parallelExecution: true,
   parallelExecutionConfig: {
     parallelExecutionTimeoutMs: 600000, // 10 minutes total timeout
-    failFast: true,                      // Abort on critical stage failure
+    failFast: true, // Abort on critical stage failure
     requiredStages: ['document_reader'], // Critical stages for fail-fast
-    allowPartialResults: true,           // Continue with partial results
-    minSuccessRatio: 0.5,               // 50% stages must succeed
+    allowPartialResults: true, // Continue with partial results
+    minSuccessRatio: 0.5, // 50% stages must succeed
   },
 });
 ```
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `parallelExecutionTimeoutMs` | number | `600000` | Timeout for entire parallel group (10 min) |
-| `failFast` | boolean | `false` | Abort remaining stages when critical stage fails |
-| `requiredStages` | string[] | `[]` | Stages required for pipeline to continue |
-| `allowPartialResults` | boolean | `true` | Continue with partial results |
-| `minSuccessRatio` | number | `0.5` | Minimum success ratio for partial results |
+| Option                       | Type     | Default  | Description                                      |
+| ---------------------------- | -------- | -------- | ------------------------------------------------ |
+| `parallelExecutionTimeoutMs` | number   | `600000` | Timeout for entire parallel group (10 min)       |
+| `failFast`                   | boolean  | `false`  | Abort remaining stages when critical stage fails |
+| `requiredStages`             | string[] | `[]`     | Stages required for pipeline to continue         |
+| `allowPartialResults`        | boolean  | `true`   | Continue with partial results                    |
+| `minSuccessRatio`            | number   | `0.5`    | Minimum success ratio for partial results        |
 
 ### Stage Timeouts
 
@@ -126,10 +126,10 @@ Individual stage timeouts can be configured:
 ```typescript
 const orchestrator = new AnalysisOrchestratorAgent({
   stageTimeouts: {
-    document_reader: 600000,   // 10 minutes for large documents
-    code_reader: 900000,       // 15 minutes for large codebases
-    comparator: 300000,        // 5 minutes
-    issue_generator: 300000,   // 5 minutes
+    document_reader: 600000, // 10 minutes for large documents
+    code_reader: 900000, // 15 minutes for large codebases
+    comparator: 300000, // 5 minutes
+    issue_generator: 300000, // 5 minutes
   },
 });
 ```
@@ -138,7 +138,7 @@ const orchestrator = new AnalysisOrchestratorAgent({
 
 The circuit breaker prevents repeated calls to failing stages:
 
-```typescript
+````typescript
 const orchestrator = new AnalysisOrchestratorAgent({
   circuitBreaker: {
     failureThreshold: 3,     // Open after 3 consecutive failures
@@ -170,7 +170,7 @@ interface DocumentReaderOutput {
   documentsProcessed: number;
   requirementsExtracted: number;
 }
-```
+````
 
 ### code_reader (codebase_analyzer)
 
@@ -213,27 +213,27 @@ The orchestrator maintains pipeline state throughout execution:
 
 ```yaml
 pipeline_state:
-  analysis_id: "uuid"
-  project_id: "my-project"
-  project_path: "/path/to/project"
-  started_at: "2024-12-28T00:00:00Z"
-  updated_at: "2024-12-28T00:00:00Z"
-  overall_status: "running"  # pending, running, completed, failed
-  scope: "full"
+  analysis_id: 'uuid'
+  project_id: 'my-project'
+  project_path: '/path/to/project'
+  started_at: '2024-12-28T00:00:00Z'
+  updated_at: '2024-12-28T00:00:00Z'
+  overall_status: 'running' # pending, running, completed, failed
+  scope: 'full'
   generate_issues: true
 
   stages:
-    - name: "document_reader"
-      status: "completed"
-      started_at: "2024-12-28T00:00:00Z"
-      completed_at: "2024-12-28T00:00:05Z"
-      output_path: ".ad-sdlc/scratchpad/analysis/document_reader_output.yaml"
+    - name: 'document_reader'
+      status: 'completed'
+      started_at: '2024-12-28T00:00:00Z'
+      completed_at: '2024-12-28T00:00:05Z'
+      output_path: '.ad-sdlc/scratchpad/analysis/document_reader_output.yaml'
       retry_count: 0
       error: null
 
-    - name: "code_reader"
-      status: "running"
-      started_at: "2024-12-28T00:00:05Z"
+    - name: 'code_reader'
+      status: 'running'
+      started_at: '2024-12-28T00:00:05Z'
       completed_at: null
       output_path: null
       retry_count: 0
@@ -256,12 +256,12 @@ The orchestrator generates a comprehensive analysis report:
 
 ```yaml
 analysis_report:
-  analysis_id: "uuid"
-  project_id: "my-project"
-  generated_at: "2024-12-28T00:00:00Z"
-  analysis_version: "1.0.0"
-  overall_status: "success"  # success, partial, failed
-  scope: "full"
+  analysis_id: 'uuid'
+  project_id: 'my-project'
+  generated_at: '2024-12-28T00:00:00Z'
+  analysis_version: '1.0.0'
+  overall_status: 'success' # success, partial, failed
+  scope: 'full'
   total_duration_ms: 15000
 
   document_analysis:
@@ -295,14 +295,14 @@ analysis_report:
       P2: 3
 
   recommendations:
-    - priority: "high"
-      category: "documentation"
-      title: "Update SDS for new API endpoints"
-      description: "3 API endpoints are implemented but not documented in SDS"
-    - priority: "medium"
-      category: "implementation"
-      title: "Implement pending features"
-      description: "2 features in SRS are not yet implemented"
+    - priority: 'high'
+      category: 'documentation'
+      title: 'Update SDS for new API endpoints'
+      description: '3 API endpoints are implemented but not documented in SDS'
+    - priority: 'medium'
+      category: 'implementation'
+      title: 'Implement pending features'
+      description: '2 features in SRS are not yet implemented'
 ```
 
 ## Error Handling
@@ -356,7 +356,7 @@ try {
 ```typescript
 const session = await orchestrator.startAnalysis({
   projectPath: '/path/to/project',
-  projectId: 'my-project',  // Optional, auto-generated if not provided
+  projectId: 'my-project', // Optional, auto-generated if not provided
   scope: 'full',
   generateIssues: true,
 });
@@ -380,7 +380,7 @@ console.log(`Completed: ${status.statistics.completedStages}/${status.statistics
 const resumedSession = await orchestrator.resume(
   'my-project',
   '/path/to/project',
-  true  // forceRerun: restart failed stages
+  true // forceRerun: restart failed stages
 );
 
 const result = await orchestrator.execute();
@@ -410,5 +410,5 @@ The orchestrator:
 
 - [Document Reader Agent](./document-reader.md) - Parses PRD/SRS/SDS documents
 - [Codebase Analyzer Agent](./codebase-analyzer.md) - Analyzes source code
-- [Impact Analyzer Agent](./impact-analyzer.md) - Analyzes change impacts
+- [Impact Analyzer Agent](../.claude/agents/impact-analyzer.md) - Analyzes change impacts
 - [Issue Generator Agent](./issue-generator.md) - Creates GitHub issues

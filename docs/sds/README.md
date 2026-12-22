@@ -18,6 +18,7 @@ sds/
 ## Document Contents
 
 Each SDS includes:
+
 - Introduction and Scope
 - System Architecture
 - Component Design (CMP-XXX)
@@ -31,6 +32,7 @@ Each SDS includes:
 ## Traceability
 
 SDS documents maintain traceability to SRS:
+
 - Each Component (CMP-XXX) links to Features (SF-XXX)
 - Interface designs reference Use Cases
 - Implementation decisions are documented
@@ -38,6 +40,7 @@ SDS documents maintain traceability to SRS:
 ## Component Mapping
 
 Components defined in SDS become GitHub Issues:
+
 ```
 SDS Component (CMP-001) → GitHub Issue → Implementation → PR
 ```
@@ -51,5 +54,5 @@ SDS Component (CMP-001) → GitHub Issue → Implementation → PR
 
 ## See Also
 
-- [SDS Template](../../.ad-sdlc/templates/sds-template.md)
+- [SDS Writer Agent](../../.claude/agents/sds-writer.md) (generates `.ad-sdlc/templates/sds-template.md`)
 - [SDS-001: Agent-Driven SDLC](../SDS-001-agent-driven-sdlc.md)
