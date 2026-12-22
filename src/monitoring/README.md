@@ -35,7 +35,7 @@ const startTime = Date.now();
 metrics.recordAgentEnd('prd-writer', startTime, true);
 
 // Record token usage
-metrics.recordTokenUsage('prd-writer', 1000, 500);  // input, output tokens
+metrics.recordTokenUsage('prd-writer', 1000, 500); // input, output tokens
 
 // Record pipeline stages
 metrics.recordStageStart('document_generation');
@@ -52,7 +52,7 @@ const prometheusMetrics = metrics.exportPrometheus();
 import { getAlertManager } from './monitoring';
 
 const alertManager = getAlertManager({
-  cooldownMs: 300000,  // 5 minutes
+  cooldownMs: 300000, // 5 minutes
   escalationConfig: {
     enabled: true,
     escalationIntervalMs: 60000,
@@ -177,12 +177,10 @@ import { getOpenTelemetryProvider } from './monitoring';
 
 const otel = getOpenTelemetryProvider({
   serviceName: 'ad-sdlc',
-  exporters: [
-    { type: 'otlp', endpoint: 'http://localhost:4318/v1/traces' },
-  ],
+  exporters: [{ type: 'otlp', endpoint: 'http://localhost:4318/v1/traces' }],
   sampling: {
     strategy: 'ratio',
-    ratio: 0.1,  // 10% sampling
+    ratio: 0.1, // 10% sampling
   },
 });
 
@@ -222,101 +220,101 @@ ModelSelector
 
 ### MetricsCollector
 
-| Method | Description |
-|--------|-------------|
-| `recordAgentEnd(agent, startTime, success)` | Record agent completion |
-| `recordTokenUsage(agent, input, output)` | Record token consumption |
-| `recordStageStart(stage)` | Start pipeline stage timer |
-| `recordStageEnd(stage, success)` | End pipeline stage timer |
-| `incrementCounter(name, value, labels)` | Increment counter metric |
-| `setGauge(name, value, labels)` | Set gauge metric |
-| `recordHistogram(name, value, labels)` | Record histogram value |
-| `exportPrometheus()` | Export Prometheus format |
-| `flush()` | Force metrics flush |
+| Method                                      | Description                |
+| ------------------------------------------- | -------------------------- |
+| `recordAgentEnd(agent, startTime, success)` | Record agent completion    |
+| `recordTokenUsage(agent, input, output)`    | Record token consumption   |
+| `recordStageStart(stage)`                   | Start pipeline stage timer |
+| `recordStageEnd(stage, success)`            | End pipeline stage timer   |
+| `incrementCounter(name, value, labels)`     | Increment counter metric   |
+| `setGauge(name, value, labels)`             | Set gauge metric           |
+| `recordHistogram(name, value, labels)`      | Record histogram value     |
+| `exportPrometheus()`                        | Export Prometheus format   |
+| `flush()`                                   | Force metrics flush        |
 
 ### AlertManager
 
-| Method | Description |
-|--------|-------------|
-| `registerAlert(definition)` | Register alert definition |
-| `fire(name, message, context)` | Fire registered alert |
-| `fireAdHoc(name, message, severity, context)` | Fire one-time alert |
-| `critical(name, message, context)` | Fire critical alert |
-| `warning(name, message, context)` | Fire warning alert |
-| `resolve(name, message)` | Resolve active alert |
-| `acknowledge(name)` | Acknowledge alert |
-| `getActiveAlerts()` | Get all active alerts |
-| `fireIfConditionMet(name, message, metrics)` | Conditional firing |
+| Method                                        | Description               |
+| --------------------------------------------- | ------------------------- |
+| `registerAlert(definition)`                   | Register alert definition |
+| `fire(name, message, context)`                | Fire registered alert     |
+| `fireAdHoc(name, message, severity, context)` | Fire one-time alert       |
+| `critical(name, message, context)`            | Fire critical alert       |
+| `warning(name, message, context)`             | Fire warning alert        |
+| `resolve(name, message)`                      | Resolve active alert      |
+| `acknowledge(name)`                           | Acknowledge alert         |
+| `getActiveAlerts()`                           | Get all active alerts     |
+| `fireIfConditionMet(name, message, metrics)`  | Conditional firing        |
 
 ### TokenBudgetManager
 
-| Method | Description |
-|--------|-------------|
-| `recordUsage(input, output, cost)` | Record token usage |
-| `checkBudget()` | Check current budget status |
-| `getStatus()` | Get detailed budget status |
-| `getForecast()` | Get usage forecast |
-| `adjustTokenLimit(limit)` | Adjust token limit |
-| `adjustCostLimit(limit)` | Adjust cost limit |
-| `enableOverride()` | Enable budget override |
-| `reset()` | Reset budget tracking |
+| Method                             | Description                 |
+| ---------------------------------- | --------------------------- |
+| `recordUsage(input, output, cost)` | Record token usage          |
+| `checkBudget()`                    | Check current budget status |
+| `getStatus()`                      | Get detailed budget status  |
+| `getForecast()`                    | Get usage forecast          |
+| `adjustTokenLimit(limit)`          | Adjust token limit          |
+| `adjustCostLimit(limit)`           | Adjust cost limit           |
+| `enableOverride()`                 | Enable budget override      |
+| `reset()`                          | Reset budget tracking       |
 
 ### Configuration Options
 
 #### MetricsCollectorOptions
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `metricsDir` | `string` | `.ad-sdlc/metrics` | Output directory |
-| `flushIntervalMs` | `number` | `30000` | Flush interval |
-| `prometheusFormat` | `boolean` | `true` | Enable Prometheus |
+| Option             | Type      | Default            | Description       |
+| ------------------ | --------- | ------------------ | ----------------- |
+| `metricsDir`       | `string`  | `.ad-sdlc/metrics` | Output directory  |
+| `flushIntervalMs`  | `number`  | `30000`            | Flush interval    |
+| `prometheusFormat` | `boolean` | `true`             | Enable Prometheus |
 
 #### AlertManagerOptions
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `cooldownMs` | `number` | `300000` | Alert cooldown (5 min) |
-| `maxHistorySize` | `number` | `1000` | Max alert history |
-| `escalationConfig` | `object` | - | Escalation settings |
+| Option             | Type     | Default  | Description            |
+| ------------------ | -------- | -------- | ---------------------- |
+| `cooldownMs`       | `number` | `300000` | Alert cooldown (5 min) |
+| `maxHistorySize`   | `number` | `1000`   | Max alert history      |
+| `escalationConfig` | `object` | -        | Escalation settings    |
 
 #### TokenBudgetConfig
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `sessionTokenLimit` | `number` | - | Max tokens per session |
-| `sessionCostLimitUsd` | `number` | - | Max cost per session |
-| `warningThresholds` | `number[]` | `[50, 75, 90]` | Warning percentages |
-| `hardLimitThreshold` | `number` | `100` | Hard limit percentage |
-| `enablePersistence` | `boolean` | `false` | Persist state to disk |
+| Option                | Type       | Default        | Description            |
+| --------------------- | ---------- | -------------- | ---------------------- |
+| `sessionTokenLimit`   | `number`   | -              | Max tokens per session |
+| `sessionCostLimitUsd` | `number`   | -              | Max cost per session   |
+| `warningThresholds`   | `number[]` | `[50, 75, 90]` | Warning percentages    |
+| `hardLimitThreshold`  | `number`   | `100`          | Hard limit percentage  |
+| `enablePersistence`   | `boolean`  | `false`        | Persist state to disk  |
 
 #### ContextPrunerConfig
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `maxTokens` | `number` | Required | Token limit |
-| `strategy` | `string` | `'balanced'` | `'recency'` \| `'relevance'` \| `'priority'` \| `'balanced'` |
-| `recencyWeight` | `number` | `0.3` | Recency weight (0-1) |
-| `relevanceWeight` | `number` | `0.4` | Relevance weight (0-1) |
-| `priorityWeight` | `number` | `0.3` | Priority weight (0-1) |
+| Option            | Type     | Default      | Description                                                  |
+| ----------------- | -------- | ------------ | ------------------------------------------------------------ |
+| `maxTokens`       | `number` | Required     | Token limit                                                  |
+| `strategy`        | `string` | `'balanced'` | `'recency'` \| `'relevance'` \| `'priority'` \| `'balanced'` |
+| `recencyWeight`   | `number` | `0.3`        | Recency weight (0-1)                                         |
+| `relevanceWeight` | `number` | `0.4`        | Relevance weight (0-1)                                       |
+| `priorityWeight`  | `number` | `0.3`        | Priority weight (0-1)                                        |
 
 ## Default Alerts
 
-| Alert Name | Severity | Condition |
-|------------|----------|-----------|
-| `pipeline_stuck` | critical | No progress > 10 min |
-| `high_error_rate` | warning | Error rate > 10% |
-| `token_budget_exceeded` | critical | Budget exhausted |
-| `slow_agent` | warning | P95 latency > 60s |
-| `low_coverage` | warning | Coverage < 70% |
-| `agent_failure` | warning | Agent call failed |
+| Alert Name              | Severity | Condition            |
+| ----------------------- | -------- | -------------------- |
+| `pipeline_stuck`        | critical | No progress > 10 min |
+| `high_error_rate`       | warning  | Error rate > 10%     |
+| `token_budget_exceeded` | critical | Budget exhausted     |
+| `slow_agent`            | warning  | P95 latency > 60s    |
+| `low_coverage`          | warning  | Coverage < 70%       |
+| `agent_failure`         | warning  | Agent call failed    |
 
 ## Token Pricing
 
-| Model | Input (per 1M) | Output (per 1M) |
-|-------|----------------|-----------------|
-| Sonnet | $3.00 | $15.00 |
-| Opus | $15.00 | $75.00 |
-| Haiku | $0.25 | $1.25 |
+| Model  | Input (per 1M) | Output (per 1M) |
+| ------ | -------------- | --------------- |
+| Sonnet | $3.00          | $15.00          |
+| Opus   | $15.00         | $75.00          |
+| Haiku  | $0.25          | $1.25           |
 
 ## Error Handling
 
@@ -354,7 +352,7 @@ beforeEach(() => {
 
 - [Controller](../controller/README.md) - Worker pool metrics
 - [Worker](../worker/README.md) - Task execution metrics
-- [Logging](../logging/README.md) - Structured logging
+- [Logging](../logging/) - Structured logging
 
 ## Testing
 

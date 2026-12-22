@@ -124,7 +124,7 @@ import { getAuditLogger } from './security';
 
 const audit = getAuditLogger({
   logDir: './audit-logs',
-  maxFileSize: 10 * 1024 * 1024,  // 10MB
+  maxFileSize: 10 * 1024 * 1024, // 10MB
   maxFiles: 5,
 });
 
@@ -158,7 +158,7 @@ import { RateLimiter } from './security';
 
 const limiter = new RateLimiter({
   maxRequests: 100,
-  windowMs: 60000,  // 1 minute
+  windowMs: 60000, // 1 minute
 });
 
 // Check rate limit
@@ -172,7 +172,7 @@ limiter.checkOrThrow('user-123');
 
 // Reset specific key or all
 limiter.reset('user-123');
-limiter.reset();  // Reset all
+limiter.reset(); // Reset all
 ```
 
 ### Secure Temporary Files
@@ -217,54 +217,57 @@ CommandSanitizer
 
 ### InputValidator Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `basePath` | `string` | Required | Base directory for validation |
-| `allowedProtocols` | `string[]` | `['https:']` | Allowed URL protocols |
-| `blockInternalUrls` | `boolean` | `true` | Block internal URLs |
-| `maxInputLength` | `number` | `10000` | Max input length |
-| `symlinkPolicy` | `string` | `'resolve'` | `'allow'` \| `'deny'` \| `'resolve'` |
-| `maxPathLength` | `number` | `4096` | Max path length |
+| Option              | Type       | Default      | Description                          |
+| ------------------- | ---------- | ------------ | ------------------------------------ |
+| `basePath`          | `string`   | Required     | Base directory for validation        |
+| `allowedProtocols`  | `string[]` | `['https:']` | Allowed URL protocols                |
+| `blockInternalUrls` | `boolean`  | `true`       | Block internal URLs                  |
+| `maxInputLength`    | `number`   | `10000`      | Max input length                     |
+| `symlinkPolicy`     | `string`   | `'resolve'`  | `'allow'` \| `'deny'` \| `'resolve'` |
+| `maxPathLength`     | `number`   | `4096`       | Max path length                      |
 
 ### CommandSanitizer Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `strictMode` | `boolean` | `true` | Reject shell metacharacters |
-| `logCommands` | `boolean` | `false` | Log all commands |
-| `enableAuditLog` | `boolean` | `true` | Enable audit logging |
+| Option           | Type      | Default | Description                 |
+| ---------------- | --------- | ------- | --------------------------- |
+| `strictMode`     | `boolean` | `true`  | Reject shell metacharacters |
+| `logCommands`    | `boolean` | `false` | Log all commands            |
+| `enableAuditLog` | `boolean` | `true`  | Enable audit logging        |
 
 ### SecureFileOps Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `projectRoot` | `string` | Required | Project root directory |
-| `allowedExternalDirs` | `string[]` | `[]` | Additional allowed dirs |
-| `fileMode` | `number` | `0o600` | Default file permissions |
-| `dirMode` | `number` | `0o700` | Default directory permissions |
-| `validateSymlinks` | `boolean` | `true` | Validate symlink targets |
+| Option                | Type       | Default  | Description                   |
+| --------------------- | ---------- | -------- | ----------------------------- |
+| `projectRoot`         | `string`   | Required | Project root directory        |
+| `allowedExternalDirs` | `string[]` | `[]`     | Additional allowed dirs       |
+| `fileMode`            | `number`   | `0o600`  | Default file permissions      |
+| `dirMode`             | `number`   | `0o700`  | Default directory permissions |
+| `validateSymlinks`    | `boolean`  | `true`   | Validate symlink targets      |
 
 ### AuditLogger Options
 
-| Option | Type | Default | Description |
-|--------|------|---------|-------------|
-| `logDir` | `string` | `.ad-sdlc/audit` | Log directory |
-| `maxFileSize` | `number` | `10MB` | Max file size before rotation |
-| `maxFiles` | `number` | `5` | Max rotated files to keep |
-| `consoleOutput` | `boolean` | `false` | Also output to console |
+| Option          | Type      | Default          | Description                   |
+| --------------- | --------- | ---------------- | ----------------------------- |
+| `logDir`        | `string`  | `.ad-sdlc/audit` | Log directory                 |
+| `maxFileSize`   | `number`  | `10MB`           | Max file size before rotation |
+| `maxFiles`      | `number`  | `5`              | Max rotated files to keep     |
+| `consoleOutput` | `boolean` | `false`          | Also output to console        |
 
 ## Whitelisted Commands
 
 ### Version Control
+
 - **git**: status, add, commit, push, pull, checkout, branch, log, diff, fetch, merge, rebase, stash, tag, remote, config, init, clone, reset, show, rev-parse, ls-files, symbolic-ref, describe, clean, restore, switch
 - **gh**: pr, issue, repo, auth, api, run, workflow
 
 ### Package Management
+
 - **npm**: install, ci, run, test, build, audit, outdated, ls, pack, publish, version, init, cache, prune
 - **npx**: (arbitrary args)
 - **node**: (arbitrary args)
 
 ### Development Tools
+
 - **tsc**: TypeScript compiler (arbitrary args)
 - **eslint**: Linting (arbitrary args)
 - **prettier**: Code formatting (arbitrary args)
@@ -290,15 +293,15 @@ SecurityError (base)
 
 ```typescript
 // PathTraversalError
-error.attemptedPath  // Original input path
-error.basePath       // Configured base path
+error.attemptedPath; // Original input path
+error.basePath; // Configured base path
 
 // CommandNotAllowedError
-error.command        // Attempted command
-error.reason         // Why it was blocked
+error.command; // Attempted command
+error.reason; // Why it was blocked
 
 // SecretNotFoundError
-error.secretKey      // Missing secret name
+error.secretKey; // Missing secret name
 ```
 
 ### Error Handling Pattern
@@ -362,8 +365,8 @@ beforeEach(() => {
 
 ## Related Modules
 
-- [Logging](../logging/README.md) - Structured application logging
-- [Config](../config/README.md) - Configuration management
+- [Logging](../logging/) - Structured application logging
+- [Config](../config/) - Configuration management
 - [Worker](../worker/README.md) - Uses SecureFileOps
 
 ## Testing
